@@ -69,7 +69,8 @@ section.list{padding:48px 0;border-top:1px solid var(--line)}
 .meta span{white-space:nowrap}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid currentColor}
 .pos{color:var(--acc)}.neg{color:var(--ink)}.neu{color:var(--mute)}
-.read{margin-top:6px;font-weight:500;color:var(--ink);font-size:14px;padding:6px 0}
+.read{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.read:hover{background:var(--acc);color:#fff}
 .pending{margin-top:6px;font-size:13px}
 .empty{padding:28px;background:var(--soft);border-radius:4px;color:var(--mute);font-size:15px}
 
@@ -149,7 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
  const tone = v => /^(buy|long|bull|overweight|outperform)/i.test(v) ? "pos" : /^(sell|short|bear|underweight|underperform)/i.test(v) ? "neg" : "neu";
  const safeHref = f => /^(https?:\/\/|reports\/|assets\/)/.test(f) ? esc(f) : "";
  const byDate = a => [...a].sort((x,y) => String(y.date).localeCompare(String(x.date)));
- const link = f => safeHref(f || "") ? `<a class="read" href="${safeHref(f)}">Read report →</a>` : `<span class="pending">Report coming soon</span>`;
+ const link = f => safeHref(f || "") ? `<a class="read" href="${safeHref(f)}">Read report</a>` : `<span class="pending">Report coming soon</span>`;
  const lvl = (a,b,l) => [a && `${l} ${esc(a)}`, b && `Target ${esc(b)}`].filter(Boolean).map(x=>`<span>${x}</span>`).join("");
 
  const eq = byDate(P.equity || []).map(r => `

@@ -20,14 +20,14 @@ window.PORTFOLIO = {
   equity: [
     {
       date: "2025-10-02",
-      company: "Western Digital Corp. · Initiation of coverage",
+      company: "Western Digital Corp.",
       ticker: "WDC",
-      rating: "Bench",
-      price: "$119.83",        // reference price at publication
-      target: "$134.05",       // 12-month price target
-      title: "Pure-play HDD leader levered to AI storage demand",
-      summary: "Post-SanDisk separation, WDC is a focused HDD business with ~88% of revenue from Cloud. Target from comparable-company EV/EBITDA; we would build a position nearer ~$110. Co-authored with Brandon Nugra and Nicholas Zakrzewski.",
-      outcome: "Stock up 162% from the ~$110 target entry (as of Nov 2026)",
+      rating: "",
+      price: "",
+      target: "",
+      title: "Initiation of Coverage",
+      summary: "",
+      outcome: "",
       file: "reports/equity/2025-10-wdc-initiation.pdf"
     }
     /* EXAMPLE, copy this:
