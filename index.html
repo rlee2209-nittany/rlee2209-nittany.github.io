@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Lee | Portfolio</title>
+<meta name="description" content="Ryan Lee: equity research and FX outlooks. Finance, Penn State Smeal College of Business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+ VOICE: quiet, precise, like a sell-side research cover page.
+ IDEA: a research coverage list; each piece is a dated line with rating and levels.
+ PICTURE: the headshot, framed square, beside a short about.
+ COLOUR and TYPE: white and ink, one oxblood accent from the tie; Inter Tight + Inter.
+ LAYOUT: one narrow column, about first, then two coverage lists.
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#111214,#ececec);
+ --mute:light-dark(#5f6368,#9aa0a6);--line:light-dark(#e6e6e6,#26282c);
+ --acc:light-dark(#8a1538,#e0718f);--soft:light-dark(#f6f6f6,#17191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--acc)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:60px}
+.brand{font-family:"Inter Tight",sans-serif;font-weight:600;text-decoration:none;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav a:hover{color:var(--ink)}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px;align-items:start;padding:72px 0 56px}
+.about h1{font-size:clamp(36px,6vw,48px);line-height:1.05}
+.role{margin:10px 0 24px;color:var(--mute);font-size:17px}
+.about p{margin:0 0 16px;max-width:60ch}
+.photo{display:block;width:220px;height:220px;object-fit:cover;object-position:50% 35%;border-radius:4px;filter:grayscale(.1)}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:28px 0 0;font-size:14px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:14px;font-weight:500}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--acc)}
+
+section.list{padding:48px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+.head h2{font-size:26px}
+.count{color:var(--mute);font-size:14px;white-space:nowrap}
+.intro{color:var(--mute);margin:0 0 20px;max-width:60ch}
+
+.item{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 28px;padding:24px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.when{font-size:13px;color:var(--mute);white-space:nowrap}
+.tick{display:block;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:20px;color:var(--ink);margin-top:2px;white-space:nowrap}
+.item h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+.co{color:var(--mute);font-size:14px;margin-bottom:4px}
+.item p{margin:0;font-size:15px;color:var(--mute);max-width:60ch}
+.out{margin-top:8px!important;color:var(--ink)!important;font-size:14px!important}
+.meta{text-align:right;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.meta span{white-space:nowrap}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid currentColor}
+.pos{color:var(--acc)}.neg{color:var(--ink)}.neu{color:var(--mute)}
+.read{margin-top:6px;font-weight:500;color:var(--ink);font-size:14px;padding:6px 0}
+.pending{margin-top:6px;font-size:13px}
+.empty{padding:28px;background:var(--soft);border-radius:4px;color:var(--mute);font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:700px){
+ .about{grid-template-columns:1fr;gap:28px;padding:40px 0}
+ .photo{width:160px;height:160px}
+ .about figure{order:-1;margin:0}
+ .item{grid-template-columns:1fr;gap:6px}
+ .meta{text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:6px 14px}
+ .tick{display:inline;margin-left:8px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top">Ryan Lee</a>
+  <nav aria-label="Sections">
+   <a href="#about">About</a>
+   <a href="#equity">Equity research</a>
+   <a href="#fx">FX outlooks</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap" id="top">
+ <section class="about" id="about">
+  <div>
+   <h1>Ryan Lee</h1>
+   <div class="role">Finance, Penn State Smeal College of Business · Equity research and FX</div>
+   <p>I'm a finance student at Penn State's Smeal College of Business, interested in Equity Research and Forex Strategy after taking relevant coursework and participating in the Penn State Investment Association.</p>
+   <p>I developed deeper interest into the technical side of finance after being a part of the Nittany Lion Consulting Group where I serve as the VP of Finance and Administration, and previously an associate for Danone North America engagement where I led the financial analysis portion.</p>
+   <dl class="facts">
+    <dt>Education</dt><dd>B.S. Finance, Penn State</dd>
+    <dt>Tools</dt><dd>Bloomberg Terminal, FactSet, CapIQ, Excel, Python</dd>
+    <dt>Languages</dt><dd>English (native), German (B1)</dd>
+    <dt>Based in</dt><dd>State College, PA</dd>
+   </dl>
+   <div class="links">
+    <a class="btn primary" href="mailto:rpl5564@psu.edu">rpl5564@psu.edu</a>
+    <a class="btn" href="mailto:ryanlee2209@gmail.com">ryanlee2209@gmail.com</a>
+    <!-- Add LinkedIn: <a class="btn" href="https://www.linkedin.com/in/your-handle">LinkedIn</a> -->
+   </div>
+  </div>
+  <figure style="margin:0"><img class="photo" src="assets/headshot-square.jpg" alt="Portrait of Ryan Lee" width="220" height="220"></figure>
+ </section>
+
+ <section class="list" id="equity">
+  <div class="head"><h2>Equity research</h2><span class="count" id="equity-count"></span></div>
+  <p class="intro">Initiations, stock pitches and updates. Prices are as of the publication date.</p>
+  <div id="equity-list"></div>
+ </section>
+
+ <section class="list" id="fx">
+  <div class="head"><h2>FX outlooks</h2><span class="count" id="fx-count"></span></div>
+  <p class="intro">Currency views with a stated horizon, entry level and target. Direction refers to the first currency in the pair.</p>
+  <div id="fx-list"></div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr">2026</span> Ryan Lee</span>
+  <span>For informational and educational purposes only; not investment advice.</span>
+ </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+{
+ const P = window.PORTFOLIO || {equity:[], fx:[]};
+ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const fmt = d => { const t = new Date(d + "T12:00:00"); return isNaN(t) ? esc(d) : t.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); };
+ const tone = v => /^(buy|long|bull|overweight|outperform)/i.test(v) ? "pos" : /^(sell|short|bear|underweight|underperform)/i.test(v) ? "neg" : "neu";
+ const safeHref = f => /^(https?:\/\/|reports\/|assets\/)/.test(f) ? esc(f) : "";
+ const byDate = a => [...a].sort((x,y) => String(y.date).localeCompare(String(x.date)));
+ const link = f => safeHref(f || "") ? `<a class="read" href="${safeHref(f)}">Read report →</a>` : `<span class="pending">Report coming soon</span>`;
+ const lvl = (a,b,l) => [a && `${l} ${esc(a)}`, b && `Target ${esc(b)}`].filter(Boolean).map(x=>`<span>${x}</span>`).join("");
+
+ const eq = byDate(P.equity || []).map(r => `
+  <article class="item">
+   <div><span class="when">${fmt(r.date)}</span><span class="tick">${esc(r.ticker)}</span></div>
+   <div>
+    <div class="co">${esc(r.company)}</div>
+    <h3>${esc(r.title)}</h3>
+    ${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
+    ${r.outcome ? `<p class="out">${esc(r.outcome)}</p>` : ""}
+   </div>
+   <div class="meta">
+    ${r.rating ? `<span class="tag ${tone(r.rating)}">${esc(r.rating)}</span>` : ""}
+    ${lvl(r.price, r.target, "Price")}
+    ${link(r.file)}
+   </div>
+  </article>`).join("");
+
+ const fx = byDate(P.fx || []).map(r => `
+  <article class="item">
+   <div><span class="when">${fmt(r.date)}</span><span class="tick">${esc(r.pair)}</span></div>
+   <div>
+    ${r.horizon ? `<div class="co">${esc(r.horizon)} horizon</div>` : ""}
+    <h3>${esc(r.title)}</h3>
+    ${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
+    ${r.outcome ? `<p class="out">${esc(r.outcome)}</p>` : ""}
+   </div>
+   <div class="meta">
+    ${r.view ? `<span class="tag ${tone(r.view)}">${esc(r.view)}</span>` : ""}
+    ${lvl(r.level, r.target, "Spot")}
+    ${link(r.file)}
+   </div>
+  </article>`).join("");
+
+ const n = (k, len, word) => document.getElementById(k).textContent = len ? `${len} ${word}${len === 1 ? "" : "s"}` : "";
+ document.getElementById("equity-list").innerHTML = eq || `<div class="empty">First report coming soon.</div>`;
+ document.getElementById("fx-list").innerHTML = fx || `<div class="empty">First FX outlook coming soon.</div>`;
+ n("equity-count", (P.equity||[]).length, "report");
+ n("fx-count", (P.fx||[]).length, "outlook");
+ document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
