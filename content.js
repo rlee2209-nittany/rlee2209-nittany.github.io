@@ -19,16 +19,16 @@ window.PORTFOLIO = {
   // rating: "Buy", "Hold", "Sell" (or "Long" / "Short")
   equity: [
     {
-      date: "2025-10-15",
-      company: "Western Digital",
+      date: "2025-10-02",
+      company: "Western Digital Corp. · Initiation of coverage",
       ticker: "WDC",
-      rating: "Buy",
-      price: "$110.00",        // price when you published
-      target: "",              // your price target, e.g. "$145.00"
-      title: "Data center capex drives the next storage upcycle",
-      summary: "Pitched in the Nittany Lion Fund Stock Pitch Competition. Ties U.S. data center capex to storage demand and benchmarks WDC against peers.",
-      outcome: "Stock up 162% since pitch (as of Nov 2026)",
-      file: ""                 // e.g. "reports/equity/2025-10-wdc.pdf"
+      rating: "Bench",
+      price: "$119.83",        // reference price at publication
+      target: "$134.05",       // 12-month price target
+      title: "Pure-play HDD leader levered to AI storage demand",
+      summary: "Post-SanDisk separation, WDC is a focused HDD business with ~88% of revenue from Cloud. Target from comparable-company EV/EBITDA; we would build a position nearer ~$110. Co-authored with Brandon Nugra and Nicholas Zakrzewski.",
+      outcome: "Stock up 162% from the ~$110 target entry (as of Nov 2026)",
+      file: "reports/equity/2025-10-wdc-initiation.pdf"
     }
     /* EXAMPLE, copy this:
     ,{
