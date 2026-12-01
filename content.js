@@ -28,7 +28,7 @@ window.PORTFOLIO = {
       title: "Initiation of Coverage",
       summary: "",
       outcome: "",
-      file: "reports/equity/2025-10-wdc-initiation-v3.pdf"
+      file: "reports/equity/2025-10-wdc-initiation-v4.pdf"
     }
     /* EXAMPLE, copy this:
     ,{
